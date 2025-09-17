@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MY WEBPAGE</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Smooth scrolling for in-page links */
+    html { scroll-behavior: smooth; }
+    /* Simple animated gradient background */
+    .gradient-bg {
+      background: radial-gradient(1200px 600px at 10% -10%, #6ee7b7 0%, transparent 60%),
+                  radial-gradient(900px 600px at 110% 10%, #93c5fd 0%, transparent 60%),
+                  radial-gradient(700px 500px at 30% 120%, #fbcfe8 0%, transparent 60%),
+                  linear-gradient(180deg, #0b1020 0%, #0e1326 100%);
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    /* Progress bar animation */
+    .bar-fill {
+      transition: width 800ms ease;
+    }
+    /* Subtle card hover */
+    .card:hover {
+      transform: translateY(-4px);
+    }
+    .card {
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+    /* Focus ring for accessibility */
+    .focus-ring:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, .7);
+    }
+  </style>
+</head>
+<body class="min-h-screen gradient-bg text-white antialiased">
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-6">
+      <nav class="mt-6 mb-4 glass rounded-2xl border border-white/10 px-5 py-3 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 font-semibold tracking-wide">
+          <span class="inline-block w-8 h-8 rounded-lg bg-white/10 grid place-items-center">🎓</span>
+          <span>My Portfolio</span>
+        </a>
+        <ul class="hidden md:flex items-center gap-4 text-sm">
+          <li><a class="px-3 py-2 rounded-lg hover:bg-white/10 focus-ring" href="#about">About</a></li>
+          <li><a class="px-3 py-2 rounded-lg hover:bg-white/10 focus-ring" href="#education">Education</a></li>
+          <li><a class="px-3 py-2 rounded-lg hover:bg-white/10 focus-ring" href="#skills">Skills</a></li>
+          <li><a class="px-3 py-2 rounded-lg hover:bg-white/10 focus-ring" href="#contact">Contact</a></li>
+        </ul>
+        <button id="menuBtn" class="md:hidden px-3 py-2 rounded-lg hover:bg-white/10 focus-ring" aria-label="Open menu">☰</button>
+      </nav>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="md:hidden hidden glass rounded-2xl border border-white/10 px-5 py-3">
+        <a class="block px-3 py-2 rounded-lg hover:bg-white/10" href="#about">About</a>
+        <a class="block px-3 py-2 rounded-lg hover:bg-white/10" href="#education">Education</a>
+        <a class="block px-3 py-2 rounded-lg hover:bg-white/10" href="#skills">Skills</a>
+        <a class="block px-3 py-2 rounded-lg hover:bg-white/10" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Intro -->
+  <section class="mx-auto max-w-6xl px-6 pt-10 md:pt-16">
+    <div class="glass rounded-3xl border border-white/10 p-7 md:p-12 grid md:grid-cols-2 gap-8 items-center card">
+      <div>
+        <p class="uppercase tracking-widest text-white/70 text-xs mb-3">Hello, I’m</p>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+          SOUNDARYA
+        </h1>
+        <p class="mt-4 text-white/80">
+          A passionate student focused on building real-world projects in web development, data science, and UI/UX. I love turning ideas into clean, friendly experiences.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#contact" class="bg-indigo-500 hover:bg-indigo-400 text-white font-medium px-5 py-3 rounded-xl focus-ring">Contact Me</a>
+          <a href="#skills" class="chip px-5 py-3 rounded-xl focus-ring">View Skills</a>
+        </div>
+      </div>
+      <div class="relative">
+        <!-- Decorative avatar circle -->
+        <div class="relative w-56 h-56 md:w-72 md:h-72 mx-auto rounded-full grid place-items-center bg-gradient-to-tr from-indigo-400/30 to-emerald-300/20 border border-white/10">
+          <!-- Placeholder monogram -->
+          <img src ="c:\Users\Soundarya\Pictures\Camera Roll\sound 1.jpg">
+          <span class="absolute -top-2 left-7 w-2 h-2 bg-emerald-300 rounded-full animate-ping"></span>
+          <span class="absolute bottom-6 -right-2 w-2 h-2 bg-indigo-300 rounded-full animate-pulse"></span>
+          <span class="absolute top-10 -left-2 w-2 h-2 bg-pink-300 rounded-full animate-pulse"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="mx-auto max-w-6xl px-6 mt-12 md:mt-16">
+    <div class="glass rounded-3xl border border-white/10 p-7 md:p-10 card">
+      <h2 class="text-2xl md:text-3xl font-bold">About Me</h2>
+      <p class="mt-4 text-white/80">
+      I am a passionate technical student pursuing Computer Science and Engineering.
+I enjoy solving problems and learning new technologies.I have experience in programming, data structures, and algorithms.I like working on projects that improve my skills and knowledge.
+I aim to build innovative solutions and grow in the technology.
+      
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="mx-auto max-w-6xl px-6 mt-12 md:mt-16">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-3xl border border-white/10 p-7 card">
+        <div class="flex items-start justify-between gap-4">
+          <h3 class="text-xl md:text-2xl font-semibold">BE in Computer Science And Engineering</h3>
+          <span class="chip text-xs px-2 py-1 rounded-full">2023 – 2027</span>
+        </div>
+        <p class="mt-2 text-white/80">Knowledge Institute of Technology,Salem</p>
+        <ul class="mt-4 space-y-2 text-white/80 list-disc list-inside">
+          <li>Relevant courses: Data Structures, Web Dev, Human-Computer Interaction</li>
+          <li>GPA: 8.5/10</li>
+          <li>Clubs: Web and mobile application,Synergy squad</li>
+        </ul>
+      </div>
+      <div class="glass rounded-3xl border border-white/10 p-7 card">
+        <div class="flex items-start justify-between gap-4">
+          <h3 class="text-xl md:text-2xl font-semibold">Higher Secondary Education</h3>
+          <span class="chip text-xs px-2 py-1 rounded-full">2020 – 2023</span>
+        </div>
+        <p class="mt-2 text-white/80">St.Joseph Girls Higher Secondary School, Salem</p>
+        <ul class="mt-4 space-y-2 text-white/80 list-disc list-inside">
+          <li>Graduated with goods marks</li>
+          <li>Math and Science knowledge</li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="mx-auto max-w-6xl px-6 mt-12 md:mt-16">
+    <div class="glass rounded-3xl border border-white/10 p-7 md:p-10 card">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <h2 class="text-2xl md:text-3xl font-bold">Skills</h2>
+        <div class="flex gap-2">
+          <button id="showAll" class="chip px-4 py-2 rounded-xl focus-ring">All</button>
+          <button data-filter="frontend" class="chip px-4 py-2 rounded-xl focus-ring skill-filter">Frontend</button>
+          <button data-filter="programming" class="chip px-4 py-2 rounded-xl focus-ring skill-filter">Programming</button>
+          <button data-filter="tools" class="chip px-4 py-2 rounded-xl focus-ring skill-filter">Tools</button>
+        </div>
+      </div>
+
+      <!-- Skill bars -->
+      <div id="skillBars" class="mt-6 grid md:grid-cols-2 gap-6">
+        <!-- Frontend -->
+        <div class="rounded-2xl border border-white/10 p-5 chip" data-group="frontend">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold">HTML & CSS</span>
+            <span class="text-white/70 text-sm">90%</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-0 bg-gradient-to-r from-emerald-400 to-indigo-400 bar-fill" data-level="90"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-white/10 p-5 chip" data-group="frontend">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold">Responsive Design</span>
+            <span class="text-white/70 text-sm">85%</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-0 bg-gradient-to-r from-emerald-400 to-indigo-400 bar-fill" data-level="85"></div>
+          </div>
+        </div>
+        <!-- Programming -->
+        <div class="rounded-2xl border border-white/10 p-5 chip" data-group="programming">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold">JavaScript</span>
+            <span class="text-white/70 text-sm">80%</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-0 bg-gradient-to-r from-emerald-400 to-indigo-400 bar-fill" data-level="80"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-white/10 p-5 chip" data-group="programming">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold">Python</span>
+            <span class="text-white/70 text-sm">75%</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-0 bg-gradient-to-r from-emerald-400 to-indigo-400 bar-fill" data-level="75"></div>
+          </div>
+        </div>
+        <!-- Tools -->
+        <div class="rounded-2xl border border-white/10 p-5 chip" data-group="tools">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold">Git & GitHub</span>
+            <span class="text-white/70 text-sm">70%</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-0 bg-gradient-to-r from-emerald-400 to-indigo-400 bar-fill" data-level="70"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-white/10 p-5 chip" data-group="tools">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold">Figma</span>
+            <span class="text-white/70 text-sm">65%</span>
+          </div>
+          <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full w-0 bg-gradient-to-r from-emerald-400 to-indigo-400 bar-fill" data-level="65"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill tags -->
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="chip px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
+        <span class="chip px-3 py-1 rounded-full text-sm">Accessibility</span>
+        <span class="chip px-3 py-1 rounded-full text-sm">REST APIs</span>
+        <span class="chip px-3 py-1 rounded-full text-sm">Data Viz</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="mx-auto max-w-6xl px-6 mt-12 md:mt-16 mb-16">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-3xl border border-white/10 p-7 md:p-10 card">
+        <h2 class="text-2xl md:text-3xl font-bold">Contact</h2>
+        <p class="mt-3 text-white/80">
+          I’d love to hear about opportunities, collaborations, or feedback. Send a message and I’ll get back soon.
+        </p>
+
+        <!-- Demo contact form -->
+        <form id="contactForm" class="mt-6 space-y-4" novalidate>
+          <div>
+            <label class="block text-sm mb-2" for="name">Name</label>
+            <input id="name" name="name" type="text" required
+                   class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus-ring placeholder-white/50"
+                   placeholder="Your full name" />
+            <p class="hidden mt-1 text-sm text-red-300" data-error="name">Please enter your name.</p>
+          </div>
+          <div>
+            <label class="block text-sm mb-2" for="email">Email</label>
+            <input id="email" name="email" type="email" required
+                   class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus-ring placeholder-white/50"
+                   placeholder="your@email.com" />
+            <p class="hidden mt-1 text-sm text-red-300" data-error="email">Please enter a valid email.</p>
+          </div>
+          <div>
+            <label class="block text-sm mb-2" for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required
+                      class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus-ring placeholder-white/50"
+                      placeholder="How can I help?"></textarea>
+            <p class="hidden mt-1 text-sm text-red-300" data-error="message">Please write a short message.</p>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-white font-medium px-5 py-3 rounded-xl focus-ring">
+              Send Message
+            </button>
+            <span id="formNote" class="text-xs text-white/70">
+              Demo only: this won’t send an email.
+            </span>
+          </div>
+        </form>
+        <div id="toast" class="hidden mt-4 px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100">
+          Thanks! Your message was captured (demo).
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl border border-white/10 p-7 md:p-10 card">
+        <h3 class="text-xl md:text-2xl font-semibold">Quick Links</h3>
+        <ul class="mt-4 space-y-3">
+          <li class="flex items-center gap-3">
+            <span class="w-9 h-9 grid place-items-center rounded-lg bg-white/10">📧</span>
+            <a href="mailto:you@example.com" class="hover:underline">soundarya3326@gmail.com
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-9 h-9 grid place-items-center rounded-lg bg-white/10">💼</span>
+            <a href="#" target="_blank" rel="noopener" class="hover:underline">Soundarya</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-9 h-9 grid place-items-center rounded-lg bg-white/10">🐙</span>
+            <a href="#" target="_blank" rel="noopener" class="hover:underline">SOUNDARYA_33</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-9 h-9 grid place-items-center rounded-lg bg-white/10">📍</span>
+            <span>Salem,India</span>
+          </li>
+        </ul>
+
+        <div class="mt-8">
+          <h4 class="font-semibold">Availability</h4>
+          <p class="text-white/80 mt-2">Open to internships and part-time roles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mx-auto max-w-6xl px-6 pb-10">
+    <div class="glass rounded-2xl border border-white/10 p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/70 text-sm">© <span id="year"></span> Soundarya. All rights are reserved </p>
+      <div class="flex items-center gap-3">
+        <a href="#about" class="chip px-3 py-2 rounded-lg">About</a>
+        <a href="#education" class="chip px-3 py-2 rounded-lg">Education</a>
+        <a href="#skills" class="chip px-3 py-2 rounded-lg">Skills</a>
+        <a href="#contact" class="chip px-3 py-2 rounded-lg">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Animate skill bars when section enters viewport
+    const bars = document.querySelectorAll('.bar-fill');
+    const skillSection = document.getElementById('skills');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          bars.forEach(el => {
+            const level = el.getAttribute('data-level');
+            el.style.width = level + '%';
+          });
+        }
+      });
+    }, { threshold: 0.2 });
+    obs.observe(skillSection);
+
+    // Skill filters
+    const showAllBtn = document.getElementById('showAll');
+    const filterButtons = document.querySelectorAll('.skill-filter');
+    const skillCards = document.querySelectorAll('#skillBars [data-group]');
+
+    showAllBtn.addEventListener('click', () => {
+      skillCards.forEach(card => {
+        card.classList.remove('hidden');
+      });
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.getAttribute('data-filter');
+        skillCards.forEach(card => {
+          card.classList.toggle('hidden', card.getAttribute('data-group') !== group);
+        });
+      });
+    });
+
+    // Contact form demo validation and feedback
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+
+    function showError(name, show) {
+      const p = form.querySelector(`[data-error="${name}"]`);
+      if (p) p.classList.toggle('hidden', !show);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // Demo only
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      let valid = true;
+      showError('name', false);
+      showError('email', false);
+      showError('message', false);
+
+      if (!name) { showError('name', true); valid = false; }
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) { showError('email', true); valid = false; }
+      if (!message) { showError('message', true); valid = false; }
+
+      if (!valid) return;
+
+      // Simulate success
+      toast.classList.remove('hidden');
+      toast.textContent = 'Thanks! Your message was captured (demo).';
+      form.reset();
+
+      // Hide toast after a while
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ff8f50f0441203',t:'MTc1ODAxNzI3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
